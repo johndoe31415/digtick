@@ -52,5 +52,7 @@ class ActionRandomExpression(BaseAction):
 				# Too low simplified complexity or unable to fulfill
 				continue
 			print(f"Expression: {format_expression(expression)}")
+			if self._args.interactive:
+				input("Press Enter to show the simplified expression...")
 			print(f"Simplified: {format_expression(simplified)}")
 			break

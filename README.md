@@ -1026,7 +1026,9 @@ Simplified: !A !C + !A !B + !B !C
 ```
 
 Values inbetween 3/10 and 4/15 seem to be able to generate sane exam questions.
-Simpify the expression using Boolean logic.
+Simpify the expression using Boolean logic. If you do not want to see the
+solution right away, use `--interactive`: the simplified expression is then only
+shown after you press Enter.
 
 Another common exam question is the simplification via KV diagrams. This can
 also be implemented easily, first by generating a random table:
