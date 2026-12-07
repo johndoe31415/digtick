@@ -1016,5 +1016,67 @@ stacked on top of each other for easier comparison:
 ![Same circuit mutated four times](https://raw.githubusercontent.com/johndoe31415/digtick/main/docs/mutations.png)
 
 
+## Using digtick to study for exams
+You can use digtick to generate terms that may or may not appear in your final exam, like this:
+
+```
+$ digtick random-expr 3 10
+Expression: ((!(!B A !C A B B) B !C !A + !A) (!C + !B + A) + !B + !B A) (!C + B + !A)
+Simplified: !A !C + !A !B + !B !C
+```
+
+Values inbetween 3/10 and 4/15 seem to be able to generate sane exam questions.
+Simpify the expression using Boolean logic.
+
+Another common exam question is the simplification via KV diagrams. This can
+also be implemented easily, first by generating a random table:
+
+```
+$ digtick random-table 4 >table.txt
+```
+
+After creation of the random table, let us generate the KV diagram:
+
+```
+$ digtick kv -O table.svg table.txt
+```
+
+Lastly, let us generate the actually optimal solution for both DNF and CNF
+(which one will typically be given to you in the exam):
+
+```
+$ digtick qmc -a table.txt
+```
+
+It may be possible that there are multiple equivalent solutions in the QMC
+step; this would make for an exam question that is annoying to grade, hence
+your professor would likely avoid it. If this happens in your case, just
+recreate other random values (restart at the `random-table` step) until you get
+in the QMC step only a single solution, like this:
+
+```
+$ digtick qmc -a table.txt
+CDNF: !A !B !C !D + !A B !C D + !A B C !D + A B !C D + A B C !D + A B C D
+DNF 1/1: B C + B D + !B !C !D
+
+CCNF: (A + B + C + !D) (A + B + !C + D) (A + B + !C + !D) (A + !B + C + D) (!A + B + C + !D) (!A + B + !C + !D)
+CNF 1/1: (B + !D) (B + !C) (!B + C + D)
+```
+
+instead of this:
+
+```
+$ digtick qmc -a annoying-question.txt
+CDNF: !A !B !C !D + !A !B C D + !A B !C !D + !A B !C D + !A B C !D + A B !C D
+DNF 1/3: B !C D + !A B !D + !A !C !D + !A !B C D
+DNF 2/3: !B !C !D + B !C D + !A B !D + !A !B C D
+DNF 3/3: B C !D + B !C D + !A !C !D + !A !B C D
+
+CCNF: (A + B + C + !D) (A + B + !C + D) (A + !B + !C + !D) (!A + B + C + !D) (!A + B + !C + !D) (!A + !B + C + D)
+CNF 1/2: (!A + D) (!A + B) (B + !C + D) (!B + !C + !D) (B + C + !D)
+CNF 2/2: (!A + D) (!A + !C) (B + !C + D) (!B + !C + !D) (B + C + !D)
+```
+
+
 ## License
 GNU GPL-3.
